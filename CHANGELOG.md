@@ -9,6 +9,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Documentation
 
 - New [docs/USE-CASES.md](docs/USE-CASES.md): what can be built with the runtime, by field (enterprise, small teams, research, product engineering, teaching, public sector, open source, planet, health and people), for new and for existing systems; each example is marked as running today or as a blueprint; cost arithmetic from the recorded measurements, limits, and a comparison with neighbouring projects dated 5 December 2026. The README gains a summary section, "What you can build with it"; the documentation index and `llms.txt` link to the new page. No code changed.
+- Project page (`site/index.html`, GitHub Pages): new short section "What you can build with it" after the examples, summarising the same guide by field, with the measured figures and limits; one link under Links.
 - README: names the book that describes this runtime, *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* by Andrei N. Besleaga (Wiley; publication planned for 2026), and says that the book's companion repository bundles version 1.4.0 while this repository is the current version. The protocol name is written "Agent2Agent".
 
 ### Security
