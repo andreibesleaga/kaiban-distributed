@@ -13,6 +13,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Security
 
+- `ws` 8.21.0 → 8.23.1 (GHSA-37g9-w4hg-h9qr, memory exhaustion through automatic pong responses) and `engine.io` 6.6.12 → 6.6.13 (GHSA-c8pq-854x-25q2, memory exhaustion in the polling transport). Root: lockfile only, two entries, both indirect dependencies (through `socket.io`); `package.json` unchanged. Board: lockfile entry for `ws` and one new line in the `overrides` of `board/package.json` (`"ws": ">=8.23.0 <9"`), because `engine.io-client` still asks for `~8.21.0`; in the board `ws` is used only by the test tooling, not by the browser bundle. The published 2.1.4 package and Docker image keep the earlier versions until the next release.
 - Lockfile only: `cross-spawn` 7.0.6 → 7.1.2 (GHSA-ghv9-86vm-4v8m, command injection on Windows when spawning batch files) and `engine.io` 6.6.11 → 6.6.12 (GHSA-v775-f652-7rv6, denial of service through an unhandled upgrade error). Both are indirect dependencies (through `@modelcontextprotocol/sdk` and `socket.io`); `package.json` is unchanged.
 
 ### Maintenance

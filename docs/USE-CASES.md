@@ -347,7 +347,7 @@ systems you already run.
   continues. The workflow cap bounds what a weekly run can cost.
 - **Start from.** global-research. Estimate: one to two days.
 
-**S3. Help desk on your own documentation** · Blueprint on an example that runs today · New
+**S3. Help desk on your own documentation** · Blueprint · New
 
 - **Problem.** Customers ask what the documentation already answers; refunds and exceptions need
   a person.
@@ -533,7 +533,7 @@ product; what a law or regulation requires of your system is for your own legal 
 
 - **Build.** D3 above.
 
-**O3. Ways to contribute** · Existing
+**O3. Ways to contribute** · Blueprint · Existing
 
 - **Build.** Agents in any language can join through A2A. A third message broker can be added
   behind the driver interface; the AMQP driver is a declared, unimplemented extension point
