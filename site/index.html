@@ -149,13 +149,30 @@ curl http://localhost:3000/.well-known/agent-card.json</code></pre>
 </ul>
 </section>
 
+<section aria-labelledby="uses">
+<h2 id="uses">What you can build with it</h2>
+<p>The <a href="https://github.com/andreibesleaga/kaiban-distributed/blob/main/docs/USE-CASES.md">use-cases guide</a> has 37 examples in nine fields, for new and existing systems, with cost arithmetic and limits. (R) runs today; (B) is a blueprint built from the library's parts.</p>
+<ul>
+<li><strong>Enterprise:</strong> support surge triage, invoice intake with a compliance check, audit swarm on Kafka, two companies joined over A2A (B).</li>
+<li><strong>Small teams:</strong> content pipeline with an editor's decision (R), answers from your own documents (R), research digest (B).</li>
+<li><strong>Research:</strong> reliability experiments with chaos tests (R), evidence review, model comparison by role (B).</li>
+<li><strong>Engineering:</strong> laptop to cluster with the same code (R), release notes to announcements (R), one agent step in an existing pipeline (B).</li>
+<li><strong>Learning:</strong> a first distributed agent system in five files (R), kill a worker and watch it recover (R).</li>
+<li><strong>Public sector:</strong> agents prepare, the officer decides; everything on your own network and models (B).</li>
+<li><strong>Open source:</strong> release announcements (R), maintainer triage desk (B).</li>
+<li><strong>Planet, health, people:</strong> early-warning bulletins, sustainability data checks, non-profit helpline (B).</li>
+</ul>
+<p>One library combines one process per agent over Redis or Kafka, a board with human approval as a column, spend caps with an emergency stop, and A2A plus MCP. A comparison on 5 December 2026 found no other open-source project with all four.</p>
+<p>Measured on one machine with a stub model (<a href="https://github.com/andreibesleaga/kaiban-distributed/blob/main/bench/distributed/RESULTS.md">results</a>): 8 workers gave 7.98 times the throughput of 1 at a 500 ms model call; the broker adds about 4.8 ms per task; no task lost in 30 hard kills per broker. Limits: at-least-once delivery, one active orchestrator per workflow, Redis always needed, security and the stop switch off until enabled.</p>
+</section>
+
 <section aria-labelledby="links">
 <h2 id="links">Links</h2>
 <nav aria-label="Project links">
 <ul>
 <li><a href="https://github.com/andreibesleaga/kaiban-distributed">Source on GitHub</a></li>
 <li><a href="https://www.npmjs.com/package/kaiban-distributed">npm package <code>kaiban-distributed</code></a></li>
-<li><a href="https://github.com/andreibesleaga/kaiban-distributed/tree/main/docs">Documentation on GitHub</a></li>
+<li><a href="https://github.com/andreibesleaga/kaiban-distributed/tree/main/docs">Documentation on GitHub</a> and the <a href="https://github.com/andreibesleaga/kaiban-distributed/blob/main/docs/USE-CASES.md">use-cases guide</a></li>
 <li><a href="https://github.com/andreibesleaga/kaiban-distributed/releases">Releases</a> and <a href="https://github.com/andreibesleaga/kaiban-distributed/blob/main/CHANGELOG.md">changelog</a></li>
 <li><a href="https://github.com/andreibesleaga/kaiban-distributed-examples">Examples repository</a></li>
 </ul>
