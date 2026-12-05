@@ -7,6 +7,7 @@ Architecture is Clean/DDD: `domain` · `application` · `adapters` · `infrastru
 ## Documentation
 - [README](README.md): overview, quick start, API reference, configuration, compliance-supporting controls
 - [EXAMPLES](EXAMPLES.md): runnable examples and deployment recipes
+- [Use cases](docs/USE-CASES.md): what to build with it, by field (enterprise, research, public sector, open source, for good), new and existing systems, cost arithmetic, limits, neighbouring projects
 - [Architecture — Actor Model](docs/architecture/ACTOR_MODEL.md): actor lifecycle, 3× linear-backoff retry, DLQ, drivers
 - [API Spec](docs/api/SPEC.md): domain models + messaging interface
 - [KaibanJS Integration](docs/KAIBANJS_INTEGRATION.md): bridging KaibanJS agents into distributed nodes

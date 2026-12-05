@@ -8,10 +8,12 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Documentation
 
+- New [docs/USE-CASES.md](docs/USE-CASES.md): what can be built with the runtime, by field (enterprise, small teams, research, product engineering, teaching, public sector, open source, planet, health and people), for new and for existing systems; each example is marked as running today or as a blueprint; cost arithmetic from the recorded measurements, limits, and a comparison with neighbouring projects dated 5 December 2026. The README gains a summary section, "What you can build with it"; the documentation index and `llms.txt` link to the new page. No code changed.
 - README: names the book that describes this runtime, *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* by Andrei N. Besleaga (Wiley; publication planned for 2026), and says that the book's companion repository bundles version 1.4.0 while this repository is the current version. The protocol name is written "Agent2Agent".
 
 ### Security
 
+- `ws` 8.21.0 → 8.23.1 (GHSA-37g9-w4hg-h9qr, memory exhaustion through automatic pong responses) and `engine.io` 6.6.12 → 6.6.13 (GHSA-c8pq-854x-25q2, memory exhaustion in the polling transport). Root: lockfile only, two entries, both indirect dependencies (through `socket.io`); `package.json` unchanged. Board: lockfile entry for `ws` and one new line in the `overrides` of `board/package.json` (`"ws": ">=8.23.0 <9"`), because `engine.io-client` still asks for `~8.21.0`; in the board `ws` is used only by the test tooling, not by the browser bundle. The published 2.1.4 package and Docker image keep the earlier versions until the next release.
 - Lockfile only: `cross-spawn` 7.0.6 → 7.1.2 (GHSA-ghv9-86vm-4v8m, command injection on Windows when spawning batch files) and `engine.io` 6.6.11 → 6.6.12 (GHSA-v775-f652-7rv6, denial of service through an unhandled upgrade error). Both are indirect dependencies (through `@modelcontextprotocol/sdk` and `socket.io`); `package.json` is unchanged.
 
 ### Maintenance

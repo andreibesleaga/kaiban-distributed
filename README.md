@@ -46,6 +46,27 @@ Published on npm as [`kaiban-distributed`](https://www.npmjs.com/package/kaiban-
 
 ---
 
+## What you can build with it
+
+Each agent is its own worker process with its own inbox, on Redis or Kafka you may already run. A live Kanban board shows the work and holds the tasks that wait for a person. Spend caps are on from the first run. The full guide, with 37 examples for new and existing systems, cost arithmetic, limits and a dated comparison with neighbouring projects, is [docs/USE-CASES.md](docs/USE-CASES.md).
+
+| Field | Examples (R = runs today, B = blueprint you build from the library's parts) |
+|---|---|
+| Enterprise | Support surge triage (B) · invoice intake with a compliance check before the ERP (B) · financial audit swarm on Kafka (B) · two companies and two frameworks joined over A2A (B) · claims and contracts (B) |
+| Startups and small teams | Content pipeline with an editor's decision (R) · research digest (B) · answers from your own documents (R), extended to a help desk with approvals (B) |
+| Research | Literature and evidence review (B) · reliability experiments with chaos tests and a measurement harness (R) · comparing models role by role (B) |
+| Product engineering and R&D | Laptop to cluster with the same code (R) · one agent step inside an existing pipeline (B) · release notes to announcements (R) · an IDE assistant that delegates over MCP (B) |
+| Learning and teaching | A first distributed agent system, five short files (R) · kill a worker and watch the recovery (R) · a classroom swarm on small local models (B) |
+| Government and public sector | Applications where agents prepare and the officer decides (B) · public-information requests (B) · everything inside your own network on your own models (B) |
+| Open source | A triage desk for maintainers (B) · release announcements (R) |
+| Planet, health, people | Early-warning bulletin desk (B) · sustainability data collection and checking (B) · imaging follow-up review for research and education (B) · non-profit helpline (B) |
+
+What is unusual is the combination in one open-source library: one process per agent over a broker you can change (Redis or Kafka), a board with human approval as a column, spend caps with an emergency stop and a policy check before tokens are spent, and A2A plus MCP at the gateway. A comparison on 5 December 2026 found no other open-source project with all four, and names what the neighbours do better ([section 7](docs/USE-CASES.md#7-neighbouring-projects)).
+
+Measured in this repository ([bench/distributed/RESULTS.md](bench/distributed/RESULTS.md), one machine, stub model): 8 workers completed 7.98 times the tasks per second of 1 at a 500 ms model call, on both brokers; the broker adds about 4.8 ms per task; in 30 hard kills of a worker per driver no task was lost. Limits to plan for: at-least-once delivery, one active orchestrator per workflow, Redis always needed, security and the stop switch off until you enable them ([section 6](docs/USE-CASES.md#6-limits-and-when-to-choose-something-else)).
+
+---
+
 ## Quick start (full demo)
 
 ```bash
