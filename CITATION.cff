@@ -1,0 +1,34 @@
+# Citation File Format 1.2.0 — https://citation-file-format.github.io
+# How to cite this software. Read by GitHub, Zenodo and reference managers.
+# Licence: the repository as a whole is GPL-3.0; the published npm library is
+# Apache-2.0. See LICENSING.md.
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "kaiban-distributed: a distributed runtime for AI agents built on the actor model and a Kanban board"
+abstract: >-
+  A TypeScript runtime in which each AI agent is a stateful actor in its own
+  process with its own mailbox. Agents exchange messages over Redis (BullMQ) or
+  Kafka, and a Kanban board shows the work as it moves.
+type: software
+authors:
+  - family-names: "Besleaga"
+    given-names: "Andrei N."
+    orcid: "https://orcid.org/0009-0001-3464-5283"
+license: GPL-3.0
+repository-code: "https://github.com/andreibesleaga/kaiban-distributed"
+url: "https://andreibesleaga.github.io/kaiban-distributed/"
+version: "2.1.4"
+date-released: 2026-11-19
+keywords:
+  - multi-agent systems
+  - actor model
+  - Kanban
+  - distributed systems
+  - TypeScript
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.19098814"
+    description: "All versions of kaiban-distributed on Zenodo; resolves to the latest"
+  - type: doi
+    value: "10.5281/zenodo.24373164"
+    description: "kaiban-distributed 2.1.4 on Zenodo"

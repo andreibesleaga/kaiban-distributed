@@ -1,5 +1,9 @@
 # Kaiban Distributed - Multi-Agent AI System
 
+**Status: stable.** Maintenance and security updates only; no new features are planned.
+
+Run AI agent teams as independently deployed Node.js processes that talk over Redis or Kafka, and watch their work on a Kanban board.
+
 #### Implementation of Distributed Actor Model for AI swarms using TypeScript/Node.js, Redis/Kafka, OpenTelemetry.
 
 - One of the first open-source projects to combine Enterprise Messaging (Kafka/Redis), Distributed Actor-Model Isolation, AI Multi-Agent Orchestration, and Kanban Visualization into a single JavaScript-ecosystem runtime, for agents and humans.
@@ -1234,6 +1238,15 @@ Built with help from [**GABBE Agentic Engineering Kit**](https://github.com/andr
 | S07 | KaibanJS integration, blog-team pipeline, Kafka, README | ✅ |
 | S08 | Security remediation — mTLS, semantic firewall, JIT tokens, circuit breakers | ✅ |
 
+
+---
+
+## Citation
+
+Releases are archived on Zenodo. All versions:
+[10.5281/zenodo.19098814](https://doi.org/10.5281/zenodo.19098814); version 2.1.4:
+[10.5281/zenodo.24373164](https://doi.org/10.5281/zenodo.24373164). Citation data is in
+[`CITATION.cff`](CITATION.cff).
 
 ---
 
