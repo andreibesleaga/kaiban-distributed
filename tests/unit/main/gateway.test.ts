@@ -103,6 +103,20 @@ const h = vi.hoisted(() => {
   };
 });
 
+const logWarn = vi.hoisted(() => vi.fn());
+vi.mock("../../../src/shared/structured-logger", async (orig) => {
+  const actual = await orig<typeof import("../../../src/shared/structured-logger")>();
+  return {
+    ...actual,
+    createStructuredLogger: (
+      ...args: Parameters<typeof actual.createStructuredLogger>
+    ): ReturnType<typeof actual.createStructuredLogger> => {
+      const logger = actual.createStructuredLogger(...args);
+      logger.warn = logWarn as unknown as typeof logger.warn;
+      return logger;
+    },
+  };
+});
 vi.mock("ioredis", () => ({ Redis: h.Redis }));
 vi.mock("http", () => ({ createServer: h.createServer }));
 vi.mock("../../../src/infrastructure/telemetry/telemetry", () => ({
@@ -526,5 +540,20 @@ describe("runGateway — emergency STOP ALL (ADR-025)", () => {
     const appDeps = h.GatewayApp.mock.calls[0]![0] as Record<string, unknown>;
     expect(appDeps["emergencyStop"]).toBeDefined();
     warn.mockRestore();
+  });
+
+  it.each([
+    { set: [], unset: ["BOARD_JWT_SECRET", "A2A_JWT_SECRET"] },
+    { set: ["BOARD_JWT_SECRET"], unset: ["A2A_JWT_SECRET"] },
+    { set: ["BOARD_JWT_SECRET", "A2A_JWT_SECRET"], unset: null },
+  ])("start-up warning lists the unset auth secrets: $unset", async ({ set, unset }) => {
+    delete process.env["BOARD_JWT_SECRET"];
+    delete process.env["A2A_JWT_SECRET"];
+    for (const name of set) process.env[name] = "x".repeat(32);
+    logWarn.mockClear();
+    await runGateway();
+    await vi.waitFor(() => expect(h.listen).toHaveBeenCalled());
+    const calls = logWarn.mock.calls.filter(([, msg]) => String(msg).startsWith("Authentication is off"));
+    expect(calls.map(([fields]) => fields)).toEqual(unset ? [{ unset }] : []);
   });
 });
