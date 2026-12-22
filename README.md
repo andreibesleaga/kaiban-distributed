@@ -24,7 +24,7 @@ Examples dedicated repository: [kaiban-distributed-examples](https://github.com/
 
 Website: [andreibesleaga.github.io/kaiban-distributed](https://andreibesleaga.github.io/kaiban-distributed/)
 
-This project is the runtime described in the book's part on the distributed actor model: *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* by Andrei N. Besleaga (Wiley; publication planned for 2026): https://agenticaiarchitectures.com. The book's [companion repository](https://github.com/andreibesleaga/agentic-ai-architectures) bundles an earlier version (1.4.0); this repository is the current, maintained version.
+This project is the runtime described in the book's part on the distributed actor model: *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* by Andrei N. Besleaga (Wiley, First Edition): https://agenticaiarchitectures.com. The book's [companion repository](https://github.com/andreibesleaga/agentic-ai-architectures) bundles an earlier version (1.4.0); this repository is the current, maintained version.
 
 Read next: users, [Quick start (full demo)](#quick-start-full-demo); developers, [Use as a library](#use-as-a-library); operators, [docs/deployment](docs/deployment/); security, [SECURITY_FEATURES](docs/security/SECURITY_FEATURES.md). The full index by reader is [docs/README.md](docs/README.md).
 
