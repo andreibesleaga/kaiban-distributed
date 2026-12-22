@@ -34,8 +34,9 @@ set; with `NODE_ENV=production` the control plane refuses to start without it. T
 Operator guidance for STOP ALL (who may stop, how to mint and keep a board token, the clock caveat):
 see the README, [Emergency STOP ALL](README.md#emergency-stop-all-210).
 
-One gateway serves one tenant: every valid A2A token can read or cancel any A2A task whose id it knows.
-Run one gateway per team that must not see the others' tasks. Outside `NODE_ENV=production` the gateway
+One gateway with its Redis serves one tenant: every valid A2A token can read or cancel any A2A task whose id it knows.
+A team that must not see the others' tasks needs its own gateway and its own Redis (and Kafka, if used),
+because task records and queues have fixed names in the broker. Outside `NODE_ENV=production` the gateway
 starts without `BOARD_JWT_SECRET` and `A2A_JWT_SECRET`, accepts unauthenticated clients, and logs one
 warning that names the unset secrets.
 
