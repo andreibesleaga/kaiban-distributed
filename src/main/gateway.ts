@@ -130,6 +130,19 @@ function buildEmergencyStopIngress(redis: Redis): EmergencyStopIngress | undefin
 }
 
 /**
+ * Outside production the gateway starts without these secrets and then accepts
+ * unauthenticated clients. Say so once at start-up; nothing else changes.
+ */
+function warnIfAuthOff(): void {
+  const unset = ["BOARD_JWT_SECRET", "A2A_JWT_SECRET"].filter((name) => !process.env[name]);
+  if (unset.length === 0) return;
+  log.warn(
+    { unset },
+    "Authentication is off for the board and/or A2A routes: set the listed secrets before exposing this gateway to a network",
+  );
+}
+
+/**
  * With the control plane on, the gateway watches the control channel too, so
  * every board sees the latest stop (from any gateway or `npm run stop-all`),
  * also after a reconnect. Returns the subscription to close on shutdown.
@@ -209,6 +222,7 @@ export async function runGateway(): Promise<void> {
   );
 
   const emergencyStop = buildEmergencyStopIngress(redisHitlPub);
+  warnIfAuthOff();
 
   const gateway = new GatewayApp({
     requestHandler: a2a.requestHandler,
