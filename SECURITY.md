@@ -78,7 +78,7 @@ patched versions: `langsmith` (>=0.7.4), `expr-eval` (>=2.0.2), `form-data` (>=4
 `@langchain/openai` 1.6), `@langchain/community` (>=0.3.59), `langchain` (>=0.3.37),
 `axios` (>=1.16.1), `protobufjs` (>=8.6.6), `@grpc/grpc-js` (>=1.14.5), `fast-uri`
 (>=4.1.5 <5), `fast-xml-parser` (>=5.7.0), `hono` (>=4.13.13), `brace-expansion`
-(>=5.0.12 <6), `js-yaml` (>=4.3.2 <5), `ws` (>=8.21.0), `qs` (>=6.16.0), `uuid` (>=11.1.1),
+(>=5.0.12 <6), `js-yaml` (>=4.3.3 <5), `ws` (>=8.23.4 <9), `qs` (>=6.16.0), `uuid` (>=11.1.1),
 `ip-address` (>=10.7.4 <11), `browserslist` (>=4.28.9 <5), `nanoid` (>=3.3.18 <4),
 `socket.io-parser` (>=4.2.7 <5), `glob` (>=10.5.0 <14), `@opentelemetry/exporter-prometheus`
 (>=0.217.0), `postcss` (>=8.5.25), `handlebars` (>=4.7.10 <5), `proxy-addr` (>=2.0.8 <3),
