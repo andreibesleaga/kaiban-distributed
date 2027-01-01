@@ -350,7 +350,7 @@ helm upgrade blog-team examples/blog-team/infra/helm \
 
 ### 1G — Railway.app
 
-Deploying `kaiban-distributed` directly using Railway is fully supported using the provided configuration template at `examples/blog-team/infra/railway/railway.toml`. Since Railway utilizes a "one service per repository" by default, deploy the Actor Model incrementally:
+Deploying `kaiban-distributed` directly using Railway is fully supported. Railway no longer reads `railway.toml`, so set each service's settings in the dashboard, as in [Step 5 of the Railway guide](docs/deployment/RAILWAY.md#step-5--railway-configuration-file). Since Railway utilizes a "one service per repository" by default, deploy the Actor Model incrementally:
 
 1. Create a Railway Project and spin up a **Redis** plugin instance.
 2. Link the `kaiban-distributed` repository.
