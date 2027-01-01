@@ -15,6 +15,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Security
 
+- `ws` 8.23.1 → 8.23.4 (GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr, GHSA-8862-65x6-997w, GHSA-25qv-j4h4-x525: denial of service through WebSocket frames) in the root and board lockfiles, and `js-yaml` 4.3.2 → 4.3.3 (GHSA-2xrw-5p2q-h55j, resource consumption) in the root lockfile. Both are indirect dependencies; the `overrides` floors are raised to match, and `ws` is now capped below 9 in the root as it already was in the board. The published 2.1.4 package and Docker image keep the earlier versions until the next release.
 - The gateway logs one warning at start-up when `BOARD_JWT_SECRET` or `A2A_JWT_SECRET` is unset. No default changes. SECURITY.md states that one gateway with its Redis serves one tenant.
 - The `hono` override is now `^4.13.26` (locked at 4.13.28), so an update cannot move it to version 5.
 - Root lockfile: three nested entries that npm 10 needs are present again (`npm run lockfile:check`); no version changes.
