@@ -73,7 +73,7 @@ railway up --service gateway
    ```
    node dist/src/main/index.js
    ```
-3. Leave **Build Command** empty: the Dockerfile builder (Step 5, and the shipped `railway.toml`) builds the image and ignores build commands.
+3. Leave **Build Command** empty: Railway builds the image from the repository's `Dockerfile` (see Step 5) and ignores build commands.
 4. Set the **Port** to `3000` in **Settings → Networking**
 
 **Environment variables for gateway service:**
@@ -134,32 +134,29 @@ OPENAI_API_KEY=sk-...             # Your API key
 
 ## Step 5 — Railway Configuration File
 
-Create `railway.toml` in the repository root for repeatable deployments:
+Railway stopped reading `railway.toml` and `railway.json` on 2027-01-01, and new services
+could not use them before that date either
+([Config as Code](https://docs.railway.com/config-as-code)). Do not create such a file.
+Set these in each service's **Settings** in the dashboard:
 
-```toml
-# railway.toml — kaiban-distributed deployment config
+| Setting | gateway | researcher, writer, editor |
+|---------|---------|----------------------------|
+| Builder | nothing to set: Railway builds the `Dockerfile` at the repository root | same |
+| Custom Start Command | see the table below | see the table below |
+| Healthcheck Path | `/health` | blank |
+| Healthcheck Timeout | `100` seconds | not used |
+| Restart Policy | On Failure, at most 10 restarts | same |
+| Watch Paths | none | none |
 
-[build]
-builder = "dockerfile"
-dockerfilePath = "Dockerfile"
+> **Note:** only the gateway service has an HTTP server, so leave the Healthcheck Path
+> **blank** for the worker services.
 
-[deploy]
-healthcheckPath = "/health"
-healthcheckTimeout = 100
-restartPolicyType = "on_failure"
-restartPolicyMaxRetries = 10
-```
+Railway's replacement for the file is
+[Infrastructure as Code](https://docs.railway.com/infrastructure-as-code) (`.railway/railway.ts`),
+which describes a whole project. This guide does not need it.
 
-> **Note:** `healthcheckPath = "/health"` applies **only to the gateway service** — it is
-> the only service with an HTTP server. For **worker** services (researcher/writer/editor),
-> leave the Healthcheck Path **blank** in Railway (Settings → Deploy). Workers have no HTTP
-> server, so Railway falls back to process-up (liveness) checks.
-
-**Per-service overrides** — Railway does **not** support a single `railway.json` with a
-top-level `services[]` array. Instead, create one Railway **service per process**, each
-pointing at this repo, and set each service's **Custom Start Command** (Settings → Deploy)
-or use the maintained per-service config at
-[`examples/blog-team/infra/railway/railway.toml`](../../examples/blog-team/infra/railway/railway.toml).
+**Per-service overrides** — create one Railway **service per process**, each
+pointing at this repo, and set each service's **Custom Start Command** (Settings → Deploy).
 Suggested start commands:
 
 | Service | Custom Start Command |
@@ -282,7 +279,7 @@ is the single source of truth.
 
 ## Complete `railway.toml`
 
-The maintained file is [`examples/blog-team/infra/railway/railway.toml`](../../examples/blog-team/infra/railway/railway.toml); the short version in Step 5 shows the same settings. Do not keep a second copy.
+Railway no longer reads this file; use the settings in Step 5. [`examples/blog-team/infra/railway/railway.toml`](../../examples/blog-team/infra/railway/railway.toml) stays as a record of the values.
 
 ---
 

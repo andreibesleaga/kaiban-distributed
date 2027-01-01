@@ -1,4 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-only
+# Railway stopped reading this file on 2027-01-01 (https://docs.railway.com/config-as-code).
+# It is kept as a record of the values. Set them in each service's Settings in the dashboard:
+# healthcheck path /health and timeout 100 (gateway only), restart policy On Failure.
+# The repository-root Dockerfile is built without any setting.
 [build]
 builder = "dockerfile"
 dockerfilePath = "../../Dockerfile"
